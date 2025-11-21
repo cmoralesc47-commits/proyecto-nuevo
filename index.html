@@ -1,0 +1,2021 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C.I.S S.A - Sistema Corporativo</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;900&family=Source+Code+Pro:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --engineering-blue: #003366;
+            --technical-blue: #0066cc;
+            --cad-blue: #0099ff;
+            --drawing-gray: #404040;
+            --grid-blue: #1a4d80;
+            --border-blue: #2d5aa0;
+            --text-dark: #1a1a1a;
+            --text-light: #666666;
+            --white: #ffffff;
+            --paper-white: #f8f9fa;
+            --grid-line: #4a90e2;
+            --accent-orange: #ff6600;
+            --warning-yellow: #ffcc00;
+            --success-green: #00cc66;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Code Pro', monospace;
+            background: 
+                linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+                linear-gradient(var(--grid-line) 1px, transparent 1px),
+                linear-gradient(135deg, var(--engineering-blue) 0%, var(--technical-blue) 50%, var(--cad-blue) 100%);
+            background-size: 20px 20px, 20px 20px, 100% 100%;
+            min-height: 100vh;
+            color: var(--text-dark);
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(0, 102, 204, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(0, 153, 255, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .main-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header-section {
+            text-align: center;
+            margin-bottom: 4rem;
+            color: var(--white);
+            background: rgba(0, 51, 102, 0.8);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 2px solid var(--border-blue);
+            box-shadow: 0 0 20px rgba(0, 102, 204, 0.3);
+        }
+
+        .user-access-card {
+            width: 100%;
+            max-width: 700px;
+            padding: 1.5rem;
+            margin: 0 auto 3rem;
+            background: rgba(248, 249, 250, 0.95);
+            border-radius: 10px;
+            border: 2px solid var(--border-blue);
+            box-shadow: 0 4px 8px rgba(0, 51, 102, 0.2);
+        }
+
+        .user-access-card h4 {
+            font-family: 'Orbitron', monospace;
+            color: var(--engineering-blue);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .user-role-badge {
+            font-family: 'Source Code Pro', monospace;
+            padding: 0.5rem 1rem;
+            border-radius: 999px;
+        }
+
+        .login-credentials {
+            font-size: 0.85rem;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .contenido-protegido {
+            display: none;
+            width: 100%;
+        }
+
+        .contenido-protegido.activo {
+            display: block;
+        }
+
+        .content-wrapper {
+            width: 100%;
+            max-width: 1400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+            position: relative;
+        }
+
+        .session-actions {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            display: flex;
+            justify-content: flex-end;
+            z-index: 2;
+        }
+
+        .session-actions .btn {
+            min-width: 170px;
+        }
+
+        .btn-session {
+            background: linear-gradient(135deg, var(--technical-blue), var(--cad-blue));
+            color: var(--white);
+            border: 2px solid var(--border-blue);
+            border-radius: 50px;
+            font-family: 'Orbitron', monospace;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 0.6rem 1.5rem;
+            box-shadow: 0 4px 8px rgba(0, 51, 102, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .btn-session:hover {
+            background: linear-gradient(135deg, var(--accent-orange), var(--warning-yellow));
+            border-color: var(--accent-orange);
+            color: var(--text-dark);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+        }
+
+        .btn-login {
+            background: linear-gradient(135deg, var(--technical-blue), var(--cad-blue));
+            border: 2px solid var(--border-blue);
+            font-family: 'Orbitron', monospace;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 1.1rem;
+            box-shadow: 0 4px 8px rgba(0, 51, 102, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .btn-login:hover {
+            background: linear-gradient(135deg, var(--accent-orange), var(--warning-yellow));
+            border-color: var(--accent-orange);
+            color: var(--text-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 8px 14px rgba(0, 0, 0, 0.25);
+        }
+
+        .map-container {
+            width: 100%;
+            height: 420px;
+            border: 2px solid var(--border-blue);
+            border-radius: 10px;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 102, 204, 0.08),
+                rgba(0, 102, 204, 0.08) 20px,
+                transparent 20px,
+                transparent 40px
+            ),
+            repeating-linear-gradient(
+                90deg,
+                rgba(0, 102, 204, 0.08),
+                rgba(0, 102, 204, 0.08) 20px,
+                transparent 20px,
+                transparent 40px
+            ),
+            #f8f9fb;
+            position: relative;
+            box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.05);
+        }
+
+        #mapaReferencia {
+            width: 100%;
+            height: 100%;
+            display: block;
+            cursor: crosshair;
+        }
+
+        .reference-status {
+            font-family: 'Source Code Pro', monospace;
+            font-size: 0.9rem;
+        }
+
+        .contabilidad-modal .modal-dialog {
+            max-width: 1100px;
+        }
+
+        .contabilidad-table thead th,
+        .contabilidad-table tbody td {
+            font-size: 0.95rem;
+        }
+
+        .bank-card {
+            display: flex;
+            gap: 1rem;
+            border: 2px solid var(--border-blue);
+            border-radius: 12px;
+            padding: 1rem;
+            background: rgba(248, 249, 250, 0.95);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+            height: 100%;
+            align-items: center;
+        }
+
+        .bank-logo {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Orbitron', monospace;
+            font-size: 1rem;
+            color: var(--white);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .main-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            background: linear-gradient(45deg, var(--white), var(--cad-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1rem;
+            font-weight: 400;
+            opacity: 0.9;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .modules-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            width: 100%;
+        }
+
+        .module-card {
+            background: var(--paper-white);
+            border-radius: 5px;
+            padding: 2.5rem;
+            text-align: center;
+            box-shadow: 
+                0 4px 8px rgba(0, 51, 102, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            border: 2px solid var(--border-blue);
+            position: relative;
+            overflow: hidden;
+            font-family: 'Source Code Pro', monospace;
+        }
+
+        .module-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-orange), var(--warning-yellow));
+        }
+
+        .module-card:hover {
+            box-shadow: 
+                0 8px 16px rgba(0, 51, 102, 0.3),
+                0 0 20px rgba(0, 102, 204, 0.2);
+            border-color: var(--accent-orange);
+        }
+
+        .module-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--technical-blue);
+            transition: all 0.3s ease;
+        }
+
+        .module-card:hover .module-icon {
+            color: var(--accent-orange);
+            filter: drop-shadow(0 0 10px rgba(255, 102, 0, 0.6));
+        }
+
+        .module-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--engineering-blue);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .module-button {
+            background: linear-gradient(135deg, var(--technical-blue), var(--cad-blue));
+            color: var(--white);
+            border: 2px solid var(--border-blue);
+            padding: 12px 25px;
+            border-radius: 3px;
+            font-family: 'Orbitron', monospace;
+            font-weight: 500;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            cursor: pointer;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .module-button:hover {
+            background: linear-gradient(135deg, var(--accent-orange), var(--warning-yellow));
+            border-color: var(--accent-orange);
+            box-shadow: 
+                0 0 20px rgba(255, 102, 0, 0.8),
+                0 0 40px rgba(255, 102, 0, 0.4);
+        }
+
+        /* Modal Styles */
+        .modal-content {
+            border: 2px solid var(--border-blue);
+            border-radius: 10px;
+            font-family: 'Source Code Pro', monospace;
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, var(--engineering-blue), var(--technical-blue));
+            color: var(--white);
+            border-bottom: 2px solid var(--border-blue);
+        }
+
+        .modal-title {
+            font-family: 'Orbitron', monospace;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--technical-blue), var(--cad-blue));
+            border: none;
+            font-family: 'Orbitron', monospace;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, var(--accent-orange), var(--warning-yellow));
+        }
+
+        .btn-secondary {
+            background: var(--drawing-gray);
+            border: none;
+            font-family: 'Orbitron', monospace;
+            text-transform: uppercase;
+        }
+
+        .history-item {
+            background: var(--paper-white);
+            border-left: 3px solid var(--technical-blue);
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 5px;
+        }
+
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .photo-item {
+            position: relative;
+            border: 2px solid var(--border-blue);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .photo-item img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+
+        .photo-label {
+            background: rgba(0, 51, 102, 0.9);
+            color: white;
+            padding: 0.5rem;
+            font-size: 0.8rem;
+            text-align: center;
+        }
+
+        .projects-table-section {
+            margin-top: 4rem;
+            width: 100%;
+            max-width: 1400px;
+            background: rgba(248, 249, 250, 0.95);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 2px solid var(--border-blue);
+            box-shadow: 0 4px 8px rgba(0, 51, 102, 0.2);
+        }
+
+        .projects-table-section h3 {
+            font-family: 'Orbitron', monospace;
+            color: var(--engineering-blue);
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .table {
+            background: var(--white);
+        }
+
+        .table thead {
+            background: linear-gradient(135deg, var(--engineering-blue), var(--technical-blue));
+            color: var(--white);
+        }
+
+        .table thead th {
+            font-family: 'Orbitron', monospace;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: none;
+            padding: 1rem;
+        }
+
+        .table tbody td {
+            padding: 1rem;
+            vertical-align: middle;
+            border-bottom: 1px solid var(--border-blue);
+        }
+
+        .table tbody tr:hover {
+            background: rgba(0, 102, 204, 0.1);
+        }
+
+        .btn-view-files {
+            background: linear-gradient(135deg, var(--technical-blue), var(--cad-blue));
+            border: none;
+            color: var(--white);
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            font-family: 'Orbitron', monospace;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-view-files:hover {
+            background: linear-gradient(135deg, var(--accent-orange), var(--warning-yellow));
+            transform: scale(1.05);
+        }
+
+        .select-proyecto-container {
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: rgba(0, 102, 204, 0.1);
+            border-radius: 5px;
+            border-left: 3px solid var(--technical-blue);
+        }
+
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 2.5rem;
+            }
+
+            .session-actions {
+                position: static;
+                width: 100%;
+                justify-content: center;
+                margin-top: 0.5rem;
+            }
+
+            .session-actions .btn {
+                width: 100%;
+            }
+            
+            .modules-container {
+                grid-template-columns: 1fr;
+            }
+
+            .projects-table-section {
+                padding: 1rem;
+            }
+
+            .table thead th {
+                font-size: 0.8rem;
+                padding: 0.5rem;
+            }
+
+            .table tbody td {
+                font-size: 0.85rem;
+                padding: 0.5rem;
+            }
+
+            .btn-view-files {
+                font-size: 0.7rem;
+                padding: 0.3rem 0.5rem;
+            }
+        }
+
+        .module-card {
+            animation: technicalFadeIn 0.8s ease forwards;
+            opacity: 0;
+            transform: translateY(20px) scale(0.95);
+        }
+
+        .module-card:nth-child(1) { animation-delay: 0.1s; }
+        .module-card:nth-child(2) { animation-delay: 0.2s; }
+        .module-card:nth-child(3) { animation-delay: 0.3s; }
+        .module-card:nth-child(4) { animation-delay: 0.4s; }
+
+        @keyframes technicalFadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <div class="content-wrapper">
+        <div class="header-section">
+            <h1 class="main-title">C.I.S S.A</h1>
+            <p class="subtitle">Sistema corporativo de visitas técnicas y financiamiento</p>
+        </div>
+
+        <div id="accionesSesion" class="session-actions hidden">
+            <button type="button" class="btn btn-session" id="cerrarSesionBtn" onclick="cerrarSesion()">
+                <i class="fas fa-power-off me-2"></i>Cerrar sesión
+            </button>
+        </div>
+
+        <div class="user-access-card" id="controlAccesoCard">
+            <div class="d-flex justify-content-between flex-wrap gap-2 align-items-center mb-3">
+                <div>
+                    <h4><i class="fas fa-user-shield me-2"></i>Control de acceso</h4>
+                    <p class="text-muted mb-0 small">Usuarios administrativos pueden acceder al área financiera.</p>
+                </div>
+                <span class="badge bg-dark user-role-badge" id="estadoRol">Sin sesión</span>
+            </div>
+            <div id="estadoUsuario" class="alert alert-info py-2 px-3 mb-3">
+                No hay sesión activa. Ingrese con un usuario para continuar.
+            </div>
+            <form id="loginForm" class="row g-3">
+                <div class="col-md-5">
+                    <label class="form-label">Usuario</label>
+                    <input type="text" class="form-control" id="usuarioLogin" placeholder="Ej: admin" required>
+                </div>
+                <div class="col-md-5">
+                    <label class="form-label">Contraseña</label>
+                    <input type="password" class="form-control" id="contrasenaLogin" placeholder="Ej: admin123" required>
+                </div>
+                <div class="col-md-3 col-12 d-flex align-items-end">
+                    <button type="button" class="btn btn-login w-100" onclick="iniciarSesion()">
+                        Ingresar
+                    </button>
+                </div>
+            </form>
+            <div class="d-flex justify-content-between flex-wrap gap-2 align-items-center mt-3">
+                <small class="text-muted login-credentials">
+                    Administrador: admin / admin123 &nbsp;|&nbsp; Usuario normal: tecnico / tecnico123
+                </small>
+            </div>
+        </div>
+
+        <div id="contenidoProtegido" class="contenido-protegido">
+            <div class="modules-container">
+                <!-- Módulo 1: Proyecto Nuevo -->
+                <div class="module-card">
+                    <div class="module-icon">
+                        <i class="fas fa-folder-plus"></i>
+                    </div>
+                    <h3 class="module-title">Proyecto Nuevo</h3>
+                    <button class="module-button" type="button" onclick="abrirModulo('proyectoModal')">
+                        <i class="fas fa-play me-2"></i>
+                        Crear Proyecto
+                    </button>
+                </div>
+
+                <!-- Módulo 2: Archivos -->
+                <div class="module-card">
+                    <div class="module-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h3 class="module-title">Archivos</h3>
+                    <button class="module-button" type="button" onclick="abrirModulo('archivosModal')">
+                        <i class="fas fa-file me-2"></i>
+                        Ver Archivos
+                    </button>
+                </div>
+
+                <!-- Módulo 3: Toma de Fotografías -->
+                <div class="module-card">
+                    <div class="module-icon">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <h3 class="module-title">Toma de Fotografías</h3>
+                    <button class="module-button" type="button" onclick="abrirModulo('fotosModal')">
+                        <i class="fas fa-camera-retro me-2"></i>
+                        Capturar Imágenes
+                    </button>
+                </div>
+
+                <!-- Módulo 4: Referencias -->
+                <div class="module-card hidden" id="moduloReferencia">
+                    <div class="module-icon">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <h3 class="module-title">Referencia</h3>
+                    <button class="module-button" type="button" onclick="abrirModulo('referenciaModal', false, true)">
+                        <i class="fas fa-location-arrow me-2"></i>
+                        Ver Referencias
+                    </button>
+                </div>
+
+                <!-- Módulo 4: Área Financiera -->
+                <div class="module-card hidden" id="moduloFinanciero">
+                    <div class="module-icon">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <h3 class="module-title">Área Financiera</h3>
+                    <button class="module-button" type="button" onclick="abrirModulo('financieroModal', true)">
+                        <i class="fas fa-chart-line me-2"></i>
+                        Ver Finanzas
+                    </button>
+                </div>
+
+                <!-- Módulo 5: Contabilidad -->
+                <div class="module-card hidden" id="moduloContabilidad">
+                    <div class="module-icon">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                    </div>
+                    <h3 class="module-title">Contabilidad</h3>
+                    <button class="module-button" type="button" onclick="abrirModulo('contabilidadModal', true)">
+                        <i class="fas fa-book me-2"></i>
+                        Ver Contabilidad
+                    </button>
+                </div>
+
+                <!-- Módulo 6: Banco -->
+                <div class="module-card hidden" id="moduloBanco">
+                    <div class="module-icon">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <h3 class="module-title">Banco</h3>
+                    <button class="module-button" type="button" onclick="abrirModulo('bancoModal', true)">
+                        <i class="fas fa-piggy-bank me-2"></i>
+                        Ver Bancos
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tabla de Proyectos -->
+            <div class="projects-table-section">
+                <h3><i class="fas fa-table me-2"></i>Tabla de Proyectos</h3>
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Nombre del Proyecto</th>
+                                <th>Ubicación</th>
+                                <th>Fecha</th>
+                                <th>Hora</th>
+                                <th>Viáticos (Q.)</th>
+                                <th>Personal</th>
+                                <th>Archivos</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaProyectos">
+                            <tr>
+                                <td colspan="8" class="text-center text-muted">No hay proyectos registrados</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <div id="modalesProtegidos" class="contenido-protegido">
+    <!-- Modal Proyecto Nuevo -->
+    <div class="modal fade" id="proyectoModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-folder-plus me-2"></i>Proyecto Nuevo</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="proyectoForm">
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Departamento</label>
+                                <select class="form-select" id="departamento" required>
+                                    <option value="">Seleccionar...</option>
+                                    <option value="Guatemala">Guatemala</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Municipio (Ciudad de Guatemala)</label>
+                                <select class="form-select" id="municipio" required>
+                                    <option value="">Seleccionar...</option>
+                                    <option value="Guatemala">Guatemala</option>
+                                    <option value="Mixco">Mixco</option>
+                                    <option value="Villa Nueva">Villa Nueva</option>
+                                    <option value="Villa Canales">Villa Canales</option>
+                                    <option value="San Miguel Petapa">San Miguel Petapa</option>
+                                    <option value="Santa Catarina Pinula">Santa Catarina Pinula</option>
+                                    <option value="San José Pinula">San José Pinula</option>
+                                    <option value="Fraijanes">Fraijanes</option>
+                                    <option value="Amatitlán">Amatitlán</option>
+                                    <option value="Villa Canales">Villa Canales</option>
+                                    <option value="San Juan Sacatepéquez">San Juan Sacatepéquez</option>
+                                    <option value="San Pedro Sacatepéquez">San Pedro Sacatepéquez</option>
+                                    <option value="San Raymundo">San Raymundo</option>
+                                    <option value="Chuarrancho">Chuarrancho</option>
+                                    <option value="San Pedro Ayampuc">San Pedro Ayampuc</option>
+                                    <option value="Chinautla">Chinautla</option>
+                                    <option value="San Antonio La Paz">San Antonio La Paz</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Fecha</label>
+                                <input type="date" class="form-control" id="fecha" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Hora</label>
+                                <input type="time" class="form-control" id="hora" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Viáticos (Q.)</label>
+                            <input type="number" class="form-control" id="viaticos" step="0.01" min="0" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Personal que asistió</label>
+                            <input type="text" class="form-control" id="personal" placeholder="Ej: Juan Pérez, María González" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Nombre del Proyecto</label>
+                            <input type="text" class="form-control" id="nombreProyecto" required>
+                        </div>
+                    </form>
+                    <hr>
+                    <h5><i class="fas fa-history me-2"></i>Historial de Proyectos</h5>
+                    <div id="historialProyectos"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                    <button type="button" class="btn btn-primary" onclick="guardarProyecto()">Guardar Proyecto</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Archivos -->
+    <div class="modal fade" id="archivosModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-file-alt me-2"></i>Archivos</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="select-proyecto-container">
+                        <label class="form-label"><strong>Seleccionar Proyecto Existente</strong></label>
+                        <select class="form-select" id="selectProyectoArchivo" onchange="cargarProyectoArchivos()">
+                            <option value="">Seleccionar proyecto...</option>
+                        </select>
+                        <small class="text-muted">O ingrese un nuevo nombre de proyecto abajo</small>
+                    </div>
+                    <form id="archivosForm">
+                        <div class="mb-3">
+                            <label class="form-label">Nombre del Proyecto</label>
+                            <input type="text" class="form-control" id="nombreProyectoArchivo" required>
+                        </div>
+                        <h6 class="mt-3">Medidas del Terreno</h6>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Largo (m)</label>
+                                <input type="number" class="form-control" id="largo" step="0.01" min="0">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Ancho (m)</label>
+                                <input type="number" class="form-control" id="ancho" step="0.01" min="0">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Área Total (m²)</label>
+                            <input type="number" class="form-control" id="areaTotal" step="0.01" min="0" readonly>
+                        </div>
+                        <hr>
+                        <h6>Elementos Específicos</h6>
+                        <div id="elementosContainer"></div>
+                        <button type="button" class="btn btn-sm btn-outline-primary mb-3" onclick="agregarElemento()">
+                            <i class="fas fa-plus me-1"></i>Agregar Elemento
+                        </button>
+                        <hr>
+                        <div class="mb-3">
+                            <label class="form-label">Punto de Referencia</label>
+                            <input type="text" class="form-control" id="puntoReferencia" placeholder="Descripción del punto de referencia">
+                        </div>
+                    </form>
+                    <hr>
+                    <h5><i class="fas fa-history me-2"></i>Historial de Archivos</h5>
+                    <div id="historialArchivos"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                    <button type="button" class="btn btn-primary" onclick="guardarArchivo()">Guardar Archivo</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Fotografías -->
+    <div class="modal fade" id="fotosModal" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-camera me-2"></i>Toma de Fotografías</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="select-proyecto-container">
+                        <label class="form-label"><strong>Seleccionar Proyecto Existente</strong></label>
+                        <select class="form-select" id="selectProyectoFotos" onchange="seleccionarProyectoFotos()">
+                            <option value="">Seleccionar proyecto...</option>
+                        </select>
+                        <small class="text-muted">O ingrese un nuevo nombre de proyecto abajo</small>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Nombre del Proyecto</label>
+                        <input type="text" class="form-control" id="nombreProyectoFotos">
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-3">
+                            <label class="form-label">Tipo de Foto</label>
+                            <select class="form-select" id="tipoFoto">
+                                <option value="panoramica">Panorámica</option>
+                                <option value="especifica">Específica</option>
+                                <option value="elemento">Elemento Específico</option>
+                                <option value="norte">Ubicación del Norte</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Subir Foto</label>
+                            <input type="file" class="form-control" id="fotoInput" accept="image/*">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">&nbsp;</label>
+                            <button type="button" class="btn btn-primary w-100" onclick="subirFoto()">
+                                <i class="fas fa-upload me-1"></i>Subir
+                            </button>
+                        </div>
+                    </div>
+                    <hr>
+                    <h5>Galería de Fotos</h5>
+                    <div class="mb-3">
+                        <select class="form-select" id="filtroProyecto" onchange="filtrarFotos()">
+                            <option value="">Todos los proyectos</option>
+                        </select>
+                    </div>
+                    <div class="photo-gallery" id="galeriaFotos"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Financiero -->
+    <div class="modal fade" id="financieroModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-dollar-sign me-2"></i>Área Financiera</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="select-proyecto-container">
+                        <label class="form-label"><strong>Seleccionar Proyecto Existente</strong></label>
+                        <select class="form-select" id="selectProyectoFinanciero" onchange="cargarProyectoFinanciero()">
+                            <option value="">Seleccionar proyecto...</option>
+                        </select>
+                        <small class="text-muted">O ingrese nueva información abajo</small>
+                    </div>
+                    <form id="financieroForm">
+                        <div class="mb-3">
+                            <label class="form-label">Cliente</label>
+                            <input type="text" class="form-control" id="cliente" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Proyecto</label>
+                            <input type="text" class="form-control" id="proyectoFinanciero" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Ubicación</label>
+                            <input type="text" class="form-control" id="ubicacionFinanciero" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Presupuesto (Q.)</label>
+                            <input type="number" class="form-control" id="presupuesto" step="0.01" min="0" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Forma de Financiamiento</label>
+                            <select class="form-select" id="financiamiento" required>
+                                <option value="">Seleccionar...</option>
+                                <option value="propio">Recursos Propios</option>
+                                <option value="banco">Financiamiento Bancario</option>
+                                <option value="hipoteca">Hipoteca</option>
+                                <option value="leasing">Leasing</option>
+                                <option value="otros">Otros</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="ofrecerFinanciamiento">
+                                <label class="form-check-label" for="ofrecerFinanciamiento">
+                                    Ofrecer Financiamiento por C.I.S S.A
+                                </label>
+                            </div>
+                        </div>
+                        <div class="mb-3" id="detallesFinanciamiento" style="display:none;">
+                            <label class="form-label">Detalles del Financiamiento Ofrecido</label>
+                            <textarea class="form-control" id="detalles" rows="3" placeholder="Condiciones, intereses, plazo, etc."></textarea>
+                        </div>
+                    </form>
+                    <hr>
+                    <h5><i class="fas fa-history me-2"></i>Historial de Presupuestos</h5>
+                    <div id="historialFinanciero"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                    <button type="button" class="btn btn-primary" onclick="guardarFinanciero()">Guardar Información</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Referencia -->
+    <div class="modal fade" id="referenciaModal" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-map-marked-alt me-2"></i>Referencia de Ubicación</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Dirección o punto de referencia</label>
+                        <input type="text" class="form-control" id="direccionReferencia" placeholder="Ej: 5a Avenida 10-20 Zona 10">
+                    </div>
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+                        <button type="button" class="btn btn-primary" onclick="cargarDireccionReferencia()">
+                            <i class="fas fa-map-pin me-1"></i>Cargar ubicación
+                        </button>
+                        <button type="button" class="btn btn-success" onclick="guardarReferenciaMapa()">
+                            <i class="fas fa-save me-1"></i>Guardar puntos
+                        </button>
+                        <button type="button" class="btn btn-outline-danger" onclick="limpiarPuntosReferencia()">
+                            <i class="fas fa-eraser me-1"></i>Limpiar
+                        </button>
+                    </div>
+                    <div id="estadoReferencia" class="reference-status alert alert-info mb-3">
+                        Ingresa una dirección y haz clic en el mapa para colocar puntos de referencia.
+                    </div>
+                    <div class="map-container mb-3">
+                        <canvas id="mapaReferencia"></canvas>
+                    </div>
+                    <div>
+                        <h6>Puntos registrados</h6>
+                        <div id="listaPuntosReferencia" class="text-muted small"></div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Contabilidad -->
+    <div class="modal fade contabilidad-modal" id="contabilidadModal" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-file-invoice-dollar me-2"></i>Contabilidad del Sistema</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="resumenContable" class="alert alert-info">
+                        No hay datos contables disponibles.
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover contabilidad-table">
+                            <thead>
+                                <tr>
+                                    <th>Proyecto</th>
+                                    <th>Cliente</th>
+                                    <th>Ubicación</th>
+                                    <th>Presupuesto (Q.)</th>
+                                    <th>Financiamiento</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tablaContabilidad">
+                                <tr>
+                                    <td colspan="5" class="text-center text-muted">Sin movimientos</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Bancos -->
+    <div class="modal fade" id="bancoModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-university me-2"></i>Cuentas Bancarias</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="text-muted mb-3">Resumen de cuentas institucionales con saldo disponible.</p>
+                    <div class="row g-3" id="listaBancos">
+                        <!-- Tarjetas de bancos se llenan por JS -->
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        const usuariosSistema = [
+            { usuario: 'admin', password: 'admin123', rol: 'admin', nombre: 'Administrador General' },
+            { usuario: 'tecnico', password: 'tecnico123', rol: 'normal', nombre: 'Usuario Técnico' }
+        ];
+
+        let usuarioActual = null;
+        const cuentasBancarias = [
+            { banco: 'Banco Industrial', cuenta: '001-589754-1', tipo: 'Cuenta Empresarial', saldo: 5000000, logo: 'BI', color: '#004b8d' },
+            { banco: 'Banco Promerica', cuenta: '030-778945-2', tipo: 'Cuenta Preferencial', saldo: 5000000, logo: 'PM', color: '#0f7f3e' },
+            { banco: 'BAC Credomatic', cuenta: '045-123789-4', tipo: 'Cuenta Corporativa', saldo: 5000000, logo: 'BAC', color: '#c4002b' },
+            { banco: 'BAM', cuenta: '020-998877-5', tipo: 'Cuenta Estratégica', saldo: 5000000, logo: 'BAM', color: '#00a859' }
+        ];
+        let mapaReferenciaInicializado = false;
+        let referenciaActual = '';
+        let puntosReferenciaNormalizados = [];
+
+        function iniciarSesion() {
+            const usuarioInput = document.getElementById('usuarioLogin');
+            const contrasenaInput = document.getElementById('contrasenaLogin');
+            if (!usuarioInput || !contrasenaInput) {
+                return;
+            }
+
+            const usuario = usuarioInput.value.trim();
+            const contrasena = contrasenaInput.value.trim();
+
+            if (!usuario || !contrasena) {
+                alert('Ingrese usuario y contraseña');
+                return;
+            }
+
+            const encontrado = usuariosSistema.find(u => u.usuario === usuario && u.password === contrasena);
+            if (!encontrado) {
+                alert('Credenciales inválidas. Verifique usuario y contraseña.');
+                return;
+            }
+
+            usuarioActual = {
+                usuario: encontrado.usuario,
+                rol: encontrado.rol,
+                nombre: encontrado.nombre
+            };
+            actualizarEstadoUsuario();
+            document.getElementById('loginForm').reset();
+        }
+
+        function cerrarSesion() {
+            usuarioActual = null;
+            localStorage.removeItem('usuarioActual');
+            actualizarEstadoUsuario();
+        }
+
+        function actualizarEstadoUsuario() {
+            const estado = document.getElementById('estadoUsuario');
+            const badge = document.getElementById('estadoRol');
+            const botonCerrar = document.getElementById('cerrarSesionBtn');
+            const controlCard = document.getElementById('controlAccesoCard');
+            const accionesSesion = document.getElementById('accionesSesion');
+
+            if (!estado || !badge || !botonCerrar) {
+                return;
+            }
+
+            if (usuarioActual) {
+                estado.textContent = `Sesión iniciada como ${usuarioActual.nombre} (${usuarioActual.usuario}).`;
+                estado.className = 'alert alert-success py-2 px-3 mb-3';
+                badge.textContent = usuarioActual.rol === 'admin' ? 'Perfil administrativo' : 'Perfil normal';
+                badge.className = `badge user-role-badge ${usuarioActual.rol === 'admin' ? 'bg-success' : 'bg-secondary'}`;
+                if (controlCard) controlCard.classList.add('hidden');
+                if (accionesSesion) accionesSesion.classList.remove('hidden');
+            } else {
+                estado.textContent = 'No hay sesión activa. Ingrese con un usuario para continuar.';
+                estado.className = 'alert alert-warning py-2 px-3 mb-3';
+                badge.textContent = 'Sin sesión';
+                badge.className = 'badge user-role-badge bg-dark';
+                if (controlCard) controlCard.classList.remove('hidden');
+                if (accionesSesion) accionesSesion.classList.add('hidden');
+            }
+            actualizarVisibilidadContenido();
+            actualizarModulosPorRol();
+        }
+
+        function actualizarVisibilidadContenido() {
+            const secciones = document.querySelectorAll('.contenido-protegido');
+            if (!secciones.length) {
+                return;
+            }
+            secciones.forEach(seccion => {
+                if (usuarioActual) {
+                    seccion.classList.add('activo');
+                } else {
+                    seccion.classList.remove('activo');
+                }
+            });
+        }
+
+        function actualizarModulosPorRol() {
+            const esAdmin = usuarioActual && usuarioActual.rol === 'admin';
+            const esTecnico = usuarioActual && usuarioActual.rol === 'normal';
+            mostrarModulo('moduloFinanciero', esAdmin);
+            mostrarModulo('moduloContabilidad', esAdmin);
+            mostrarModulo('moduloBanco', esAdmin);
+            mostrarModulo('moduloReferencia', esTecnico);
+        }
+
+        function mostrarModulo(id, mostrar) {
+            const modulo = document.getElementById(id);
+            if (!modulo) {
+                return;
+            }
+            if (mostrar) {
+                modulo.classList.remove('hidden');
+            } else {
+                modulo.classList.add('hidden');
+            }
+        }
+
+        function restaurarSesion() {
+            usuarioActual = null;
+            localStorage.removeItem('usuarioActual');
+            actualizarEstadoUsuario();
+        }
+
+        function abrirModulo(modalId, requiereAdmin = false, soloTecnico = false) {
+            if (!usuarioActual) {
+                alert('Acceso denegado: inicie sesión para acceder a los módulos.');
+                return;
+            }
+            if (requiereAdmin && (!usuarioActual || usuarioActual.rol !== 'admin')) {
+                alert('Acceso denegado: solo usuarios administrativos pueden ingresar al área financiera.');
+                return;
+            }
+            if (soloTecnico && (!usuarioActual || usuarioActual.rol !== 'normal')) {
+                alert('Acceso denegado: esta función está disponible para usuarios técnicos.');
+                return;
+            }
+
+            const modalEl = document.getElementById(modalId);
+            if (modalEl) {
+                const modal = bootstrap.Modal.getOrCreateInstance(modalEl);
+                modal.show();
+            }
+        }
+
+        function inicializarMapaReferencia() {
+            const canvas = document.getElementById('mapaReferencia');
+            if (!canvas) {
+                return;
+            }
+            const contenedor = canvas.parentElement;
+            canvas.width = contenedor.clientWidth;
+            canvas.height = contenedor.clientHeight;
+            if (!mapaReferenciaInicializado) {
+                canvas.addEventListener('click', manejarClickMapaReferencia);
+                window.addEventListener('resize', ajustarTamanoMapaReferencia);
+                mapaReferenciaInicializado = true;
+            }
+            dibujarPoligonoReferencia();
+        }
+
+        function ajustarTamanoMapaReferencia() {
+            const canvas = document.getElementById('mapaReferencia');
+            if (!canvas || !mapaReferenciaInicializado) {
+                return;
+            }
+            const contenedor = canvas.parentElement;
+            canvas.width = contenedor.clientWidth;
+            canvas.height = contenedor.clientHeight;
+            dibujarPoligonoReferencia();
+        }
+
+        function manejarClickMapaReferencia(event) {
+            const canvas = document.getElementById('mapaReferencia');
+            if (!canvas || !referenciaActual) {
+                actualizarEstadoReferencia('Primero ingresa y carga una dirección para trazar puntos.', 'warning');
+                return;
+            }
+            const rect = canvas.getBoundingClientRect();
+            const porcentajeX = (event.clientX - rect.left) / canvas.width;
+            const porcentajeY = (event.clientY - rect.top) / canvas.height;
+            puntosReferenciaNormalizados.push({
+                x: Math.max(0, Math.min(1, porcentajeX)),
+                y: Math.max(0, Math.min(1, porcentajeY))
+            });
+            dibujarPoligonoReferencia();
+            actualizarEstadoReferencia(`Punto agregado (${(porcentajeX * 100).toFixed(1)}%, ${(porcentajeY * 100).toFixed(1)}%).`, 'info');
+        }
+
+        function dibujarPoligonoReferencia() {
+            const canvas = document.getElementById('mapaReferencia');
+            if (!canvas) {
+                return;
+            }
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            if (puntosReferenciaNormalizados.length === 0) {
+                actualizarListaPuntosReferencia();
+                return;
+            }
+
+            const puntosPx = puntosReferenciaNormalizados.map(p => ({
+                x: p.x * canvas.width,
+                y: p.y * canvas.height
+            }));
+
+            ctx.beginPath();
+            ctx.moveTo(puntosPx[0].x, puntosPx[0].y);
+            puntosPx.slice(1).forEach(p => ctx.lineTo(p.x, p.y));
+            ctx.closePath();
+            ctx.fillStyle = 'rgba(255, 0, 0, 0.15)';
+            ctx.strokeStyle = 'rgba(255, 0, 0, 0.8)';
+            ctx.lineWidth = 2;
+            ctx.fill();
+            ctx.stroke();
+
+            puntosPx.forEach(p => {
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, 5, 0, Math.PI * 2);
+                ctx.fillStyle = '#ff3333';
+                ctx.fill();
+                ctx.strokeStyle = '#ffffff';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+            });
+
+            actualizarListaPuntosReferencia();
+        }
+
+        function cargarDireccionReferencia() {
+            const direccion = document.getElementById('direccionReferencia').value.trim();
+            if (!direccion) {
+                actualizarEstadoReferencia('Ingresa una dirección válida para continuar.', 'warning');
+                return;
+            }
+            referenciaActual = direccion;
+            const referencias = obtenerReferenciasGuardadas();
+            puntosReferenciaNormalizados = referencias[direccion] ? [...referencias[direccion]] : [];
+            const tipoMensaje = puntosReferenciaNormalizados.length ? 'success' : 'info';
+            actualizarEstadoReferencia(`Referencia activa: ${direccion}`, tipoMensaje);
+            dibujarPoligonoReferencia();
+        }
+
+        function guardarReferenciaMapa() {
+            if (!referenciaActual) {
+                actualizarEstadoReferencia('Primero selecciona o ingresa una dirección para guardar los puntos.', 'danger');
+                return;
+            }
+            const referencias = obtenerReferenciasGuardadas();
+            referencias[referenciaActual] = [...puntosReferenciaNormalizados];
+            localStorage.setItem('referenciasMapa', JSON.stringify(referencias));
+            actualizarEstadoReferencia(`Se guardaron ${puntosReferenciaNormalizados.length} punto(s) para ${referenciaActual}.`, 'success');
+        }
+
+        function limpiarPuntosReferencia() {
+            puntosReferenciaNormalizados = [];
+            dibujarPoligonoReferencia();
+            actualizarEstadoReferencia('Se han limpiado los puntos del mapa actual.', 'warning');
+        }
+
+        function obtenerReferenciasGuardadas() {
+            try {
+                return JSON.parse(localStorage.getItem('referenciasMapa')) || {};
+            } catch (error) {
+                return {};
+            }
+        }
+
+        function actualizarEstadoReferencia(mensaje, tipo = 'info') {
+            const estado = document.getElementById('estadoReferencia');
+            if (!estado) {
+                return;
+            }
+            const clases = {
+                success: 'alert alert-success',
+                warning: 'alert alert-warning',
+                danger: 'alert alert-danger',
+                info: 'alert alert-info'
+            };
+            estado.className = `reference-status ${clases[tipo] || 'alert alert-info'}`;
+            estado.textContent = mensaje;
+        }
+
+        function actualizarListaPuntosReferencia() {
+            const lista = document.getElementById('listaPuntosReferencia');
+            if (!lista) {
+                return;
+            }
+            if (puntosReferenciaNormalizados.length === 0) {
+                lista.innerHTML = '<p class="text-muted mb-0">No hay puntos registrados.</p>';
+                return;
+            }
+            lista.innerHTML = puntosReferenciaNormalizados.map((p, index) => {
+                return `Punto ${index + 1}: ${(p.x * 100).toFixed(1)}% horizontal | ${(p.y * 100).toFixed(1)}% vertical`;
+            }).join('<br>');
+        }
+
+        function cargarContabilidad() {
+            const tbody = document.getElementById('tablaContabilidad');
+            const resumen = document.getElementById('resumenContable');
+            if (!tbody || !resumen) {
+                return;
+            }
+            const financieros = JSON.parse(localStorage.getItem('financieros') || '[]');
+            if (financieros.length === 0) {
+                resumen.className = 'alert alert-info';
+                resumen.textContent = 'No hay registros contables disponibles.';
+                tbody.innerHTML = '<tr><td colspan="5" class="text-center text-muted">Sin movimientos</td></tr>';
+                return;
+            }
+            const totalPresupuesto = financieros.reduce((sum, f) => sum + (parseFloat(f.presupuesto) || 0), 0);
+            resumen.className = 'alert alert-success';
+            resumen.innerHTML = `<strong>Total de proyectos:</strong> ${financieros.length} &nbsp;|&nbsp; <strong>Presupuesto acumulado:</strong> Q.${totalPresupuesto.toLocaleString('es-GT', { minimumFractionDigits: 2 })}`;
+            tbody.innerHTML = financieros.slice().reverse().map(f => `
+                <tr>
+                    <td>${f.proyecto}</td>
+                    <td>${f.cliente || 'Sin cliente'}</td>
+                    <td>${f.ubicacion || 'Sin ubicación'}</td>
+                    <td>Q.${(parseFloat(f.presupuesto) || 0).toLocaleString('es-GT', { minimumFractionDigits: 2 })}</td>
+                    <td>${f.financiamiento || 'N/A'}</td>
+                </tr>
+            `).join('');
+        }
+
+        function cargarBancos() {
+            const lista = document.getElementById('listaBancos');
+            if (!lista) {
+                return;
+            }
+            lista.innerHTML = cuentasBancarias.map(cuenta => `
+                <div class="col-md-6">
+                    <div class="bank-card">
+                        <div class="bank-logo" style="background:${cuenta.color};">
+                            ${cuenta.logo}
+                        </div>
+                        <div>
+                            <h5 class="text-primary mb-1">${cuenta.banco}</h5>
+                        <p class="mb-1"><strong>Tipo:</strong> ${cuenta.tipo}</p>
+                        <p class="mb-1"><strong>Número de Cuenta:</strong> ${cuenta.cuenta}</p>
+                        <p class="mb-0 text-success"><strong>Saldo:</strong> Q.${cuenta.saldo.toLocaleString('es-GT', { minimumFractionDigits: 2 })}</p>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Inicializar fecha actual
+        document.addEventListener('DOMContentLoaded', function() {
+            const hoy = new Date().toISOString().split('T')[0];
+            const fechaInput = document.getElementById('fecha');
+            if (fechaInput) {
+                fechaInput.value = hoy;
+            }
+            restaurarSesion();
+            
+            // Cargar historiales
+            cargarHistorialProyectos();
+            cargarHistorialArchivos();
+            cargarHistorialFinanciero();
+            cargarFotos();
+            actualizarFiltroProyectos();
+            cargarTablaProyectos();
+            actualizarSelectoresProyectos();
+            
+            // Event listeners
+            const largoInput = document.getElementById('largo');
+            const anchoInput = document.getElementById('ancho');
+            const ofrecerCheck = document.getElementById('ofrecerFinanciamiento');
+            if (largoInput) {
+                largoInput.addEventListener('input', calcularArea);
+            }
+            if (anchoInput) {
+                anchoInput.addEventListener('input', calcularArea);
+            }
+            if (ofrecerCheck) {
+                ofrecerCheck.addEventListener('change', function() {
+                    const detalles = document.getElementById('detallesFinanciamiento');
+                    if (detalles) {
+                        detalles.style.display = this.checked ? 'block' : 'none';
+                    }
+                });
+            }
+
+            // Actualizar selectores cuando se abren los modales
+            const proyectoModal = document.getElementById('proyectoModal');
+            const archivosModal = document.getElementById('archivosModal');
+            const fotosModal = document.getElementById('fotosModal');
+            const financieroModal = document.getElementById('financieroModal');
+            const referenciaModal = document.getElementById('referenciaModal');
+            const contabilidadModal = document.getElementById('contabilidadModal');
+            const bancoModal = document.getElementById('bancoModal');
+
+            if (proyectoModal) {
+                proyectoModal.addEventListener('show.bs.modal', function() {
+                    actualizarSelectoresProyectos();
+                });
+            }
+            if (archivosModal) {
+                archivosModal.addEventListener('show.bs.modal', function() {
+                    actualizarSelectoresProyectos();
+                });
+            }
+            if (fotosModal) {
+                fotosModal.addEventListener('show.bs.modal', function() {
+                    actualizarSelectoresProyectos();
+                    actualizarFiltroProyectos();
+                });
+            }
+            if (financieroModal) {
+                financieroModal.addEventListener('show.bs.modal', function() {
+                    actualizarSelectoresProyectos();
+                });
+            }
+            if (referenciaModal) {
+                referenciaModal.addEventListener('shown.bs.modal', function() {
+                    inicializarMapaReferencia();
+                });
+            }
+            if (contabilidadModal) {
+                contabilidadModal.addEventListener('show.bs.modal', function() {
+                    cargarContabilidad();
+                });
+            }
+            if (bancoModal) {
+                bancoModal.addEventListener('show.bs.modal', function() {
+                    cargarBancos();
+                });
+            }
+        });
+
+        // Funciones Proyecto Nuevo
+        function guardarProyecto() {
+            const proyecto = {
+                nombre: document.getElementById('nombreProyecto').value,
+                departamento: document.getElementById('departamento').value,
+                municipio: document.getElementById('municipio').value,
+                fecha: document.getElementById('fecha').value,
+                hora: document.getElementById('hora').value,
+                viaticos: parseFloat(document.getElementById('viaticos').value),
+                personal: document.getElementById('personal').value,
+                timestamp: new Date().toISOString()
+            };
+
+            let proyectos = JSON.parse(localStorage.getItem('proyectos') || '[]');
+            proyectos.push(proyecto);
+            localStorage.setItem('proyectos', JSON.stringify(proyectos));
+
+            alert('Proyecto guardado exitosamente');
+            document.getElementById('proyectoForm').reset();
+            const fechaInput = document.getElementById('fecha');
+            if (fechaInput) {
+                fechaInput.value = new Date().toISOString().split('T')[0];
+            }
+            cargarHistorialProyectos();
+            cargarTablaProyectos();
+            actualizarSelectoresProyectos();
+        }
+
+        // Función para cargar tabla de proyectos
+        function cargarTablaProyectos() {
+            const proyectos = JSON.parse(localStorage.getItem('proyectos') || '[]');
+            const tabla = document.getElementById('tablaProyectos');
+            const archivos = JSON.parse(localStorage.getItem('archivos') || '[]');
+            
+            if (proyectos.length === 0) {
+                tabla.innerHTML = '<tr><td colspan="8" class="text-center text-muted">No hay proyectos registrados</td></tr>';
+                return;
+            }
+
+            tabla.innerHTML = proyectos.reverse().map(p => {
+                const archivosProyecto = archivos.filter(a => a.nombreProyecto === p.nombre);
+                const numArchivos = archivosProyecto.length;
+                
+                return `
+                    <tr>
+                        <td><strong>${p.nombre}</strong></td>
+                        <td>${p.municipio}, ${p.departamento}</td>
+                        <td>${p.fecha}</td>
+                        <td>${p.hora}</td>
+                        <td>Q.${p.viaticos.toFixed(2)}</td>
+                        <td>${p.personal}</td>
+                        <td><span class="badge bg-primary">${numArchivos} archivo(s)</span></td>
+                        <td>
+                            <button class="btn-view-files" onclick="verArchivosProyecto('${p.nombre}')">
+                                <i class="fas fa-eye me-1"></i>Ver Archivos
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // Función para ver archivos de un proyecto
+        function verArchivosProyecto(nombreProyecto) {
+            const archivos = JSON.parse(localStorage.getItem('archivos') || '[]');
+            const archivosProyecto = archivos.filter(a => a.nombreProyecto === nombreProyecto);
+            
+            if (archivosProyecto.length === 0) {
+                alert(`No hay archivos registrados para el proyecto "${nombreProyecto}"`);
+                return;
+            }
+
+            let mensaje = `Archivos del proyecto: ${nombreProyecto}\n\n`;
+            archivosProyecto.forEach((a, index) => {
+                mensaje += `${index + 1}. Medidas: ${a.largo}m x ${a.ancho}m (Área: ${a.areaTotal}m²)\n`;
+                if (a.elementos && a.elementos.length > 0) {
+                    mensaje += `   Elementos: ${a.elementos.map(e => `${e.nombre} (${e.medida} ${e.unidad})`).join(', ')}\n`;
+                }
+                if (a.puntoReferencia) {
+                    mensaje += `   Punto de Referencia: ${a.puntoReferencia}\n`;
+                }
+                mensaje += '\n';
+            });
+
+            // Mostrar en un modal mejorado
+            const modal = document.createElement('div');
+            modal.className = 'modal fade';
+            modal.id = 'archivosProyectoModal';
+            modal.innerHTML = `
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">Archivos de: ${nombreProyecto}</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body">
+                            ${archivosProyecto.map((a, index) => `
+                                <div class="history-item mb-3">
+                                    <h6>Archivo ${index + 1}</h6>
+                                    <p><strong>Medidas:</strong> ${a.largo}m x ${a.ancho}m | <strong>Área:</strong> ${a.areaTotal}m²</p>
+                                    ${a.elementos && a.elementos.length > 0 ? `
+                                        <p><strong>Elementos:</strong></p>
+                                        <ul>
+                                            ${a.elementos.map(e => `<li>${e.nombre}: ${e.medida} ${e.unidad}</li>`).join('')}
+                                        </ul>
+                                    ` : ''}
+                                    ${a.puntoReferencia ? `<p><strong>Punto de Referencia:</strong> ${a.puntoReferencia}</p>` : ''}
+                                </div>
+                            `).join('')}
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+            const bsModal = new bootstrap.Modal(modal);
+            bsModal.show();
+            modal.addEventListener('hidden.bs.modal', () => modal.remove());
+        }
+
+        // Función para actualizar selectores de proyecto en todos los modales
+        function actualizarSelectoresProyectos() {
+            const proyectos = JSON.parse(localStorage.getItem('proyectos') || '[]');
+            const nombresUnicos = [...new Set(proyectos.map(p => p.nombre))];
+            
+            const selectores = [
+                'selectProyectoArchivo',
+                'selectProyectoFotos',
+                'selectProyectoFinanciero'
+            ];
+
+            selectores.forEach(selectorId => {
+                const selector = document.getElementById(selectorId);
+                if (selector) {
+                    const valorActual = selector.value;
+                    selector.innerHTML = '<option value="">Seleccionar proyecto...</option>' + 
+                        nombresUnicos.map(nombre => `<option value="${nombre}">${nombre}</option>`).join('');
+                    selector.value = valorActual;
+                }
+            });
+        }
+
+        function cargarHistorialProyectos() {
+            const proyectos = JSON.parse(localStorage.getItem('proyectos') || '[]');
+            const container = document.getElementById('historialProyectos');
+            
+            if (proyectos.length === 0) {
+                container.innerHTML = '<p class="text-muted">No hay proyectos registrados</p>';
+                return;
+            }
+
+            container.innerHTML = proyectos.reverse().map(p => `
+                <div class="history-item">
+                    <strong>${p.nombre}</strong><br>
+                    <small>📍 ${p.municipio}, ${p.departamento} | 📅 ${p.fecha} | ⏰ ${p.hora}</small><br>
+                    <small>💰 Viáticos: Q.${p.viaticos.toFixed(2)} | 👥 Personal: ${p.personal}</small>
+                </div>
+            `).join('');
+        }
+
+        // Funciones Archivos
+        let elementoCount = 0;
+
+        function agregarElemento() {
+            elementoCount++;
+            const container = document.getElementById('elementosContainer');
+            const div = document.createElement('div');
+            div.className = 'row mb-2';
+            div.innerHTML = `
+                <div class="col-md-4">
+                    <input type="text" class="form-control elemento-nombre" placeholder="Nombre del elemento">
+                </div>
+                <div class="col-md-3">
+                    <input type="number" class="form-control elemento-medida" step="0.01" placeholder="Medida (m)">
+                </div>
+                <div class="col-md-3">
+                    <input type="text" class="form-control elemento-unidad" placeholder="Unidad">
+                </div>
+                <div class="col-md-2">
+                    <button type="button" class="btn btn-sm btn-danger w-100" onclick="this.parentElement.parentElement.remove()">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            `;
+            container.appendChild(div);
+        }
+
+        function calcularArea() {
+            const largo = parseFloat(document.getElementById('largo').value) || 0;
+            const ancho = parseFloat(document.getElementById('ancho').value) || 0;
+            document.getElementById('areaTotal').value = (largo * ancho).toFixed(2);
+        }
+
+        function cargarProyectoArchivos() {
+            const nombreProyecto = document.getElementById('selectProyectoArchivo').value;
+            if (!nombreProyecto) {
+                document.getElementById('nombreProyectoArchivo').value = '';
+                return;
+            }
+
+            document.getElementById('nombreProyectoArchivo').value = nombreProyecto;
+            
+            // Cargar último archivo del proyecto si existe
+            const archivos = JSON.parse(localStorage.getItem('archivos') || '[]');
+            const archivosProyecto = archivos.filter(a => a.nombreProyecto === nombreProyecto);
+            
+            if (archivosProyecto.length > 0) {
+                const ultimoArchivo = archivosProyecto[archivosProyecto.length - 1];
+                document.getElementById('largo').value = ultimoArchivo.largo || '';
+                document.getElementById('ancho').value = ultimoArchivo.ancho || '';
+                document.getElementById('areaTotal').value = ultimoArchivo.areaTotal || '';
+                document.getElementById('puntoReferencia').value = ultimoArchivo.puntoReferencia || '';
+                
+                // Cargar elementos
+                document.getElementById('elementosContainer').innerHTML = '';
+                if (ultimoArchivo.elementos && ultimoArchivo.elementos.length > 0) {
+                    ultimoArchivo.elementos.forEach(elemento => {
+                        agregarElemento();
+                        const elementos = document.querySelectorAll('.elemento-nombre');
+                        const medidas = document.querySelectorAll('.elemento-medida');
+                        const unidades = document.querySelectorAll('.elemento-unidad');
+                        if (elementos.length > 0) {
+                            elementos[elementos.length - 1].value = elemento.nombre || '';
+                            medidas[medidas.length - 1].value = elemento.medida || '';
+                            unidades[unidades.length - 1].value = elemento.unidad || '';
+                        }
+                    });
+                }
+            }
+        }
+
+        function guardarArchivo() {
+            const elementos = [];
+            document.querySelectorAll('.elemento-nombre').forEach((nombre, index) => {
+                const medida = document.querySelectorAll('.elemento-medida')[index].value;
+                const unidad = document.querySelectorAll('.elemento-unidad')[index].value;
+                if (nombre.value) {
+                    elementos.push({
+                        nombre: nombre.value,
+                        medida: medida,
+                        unidad: unidad
+                    });
+                }
+            });
+
+            const archivo = {
+                nombreProyecto: document.getElementById('nombreProyectoArchivo').value,
+                largo: parseFloat(document.getElementById('largo').value) || 0,
+                ancho: parseFloat(document.getElementById('ancho').value) || 0,
+                areaTotal: parseFloat(document.getElementById('areaTotal').value) || 0,
+                elementos: elementos,
+                puntoReferencia: document.getElementById('puntoReferencia').value,
+                timestamp: new Date().toISOString()
+            };
+
+            let archivos = JSON.parse(localStorage.getItem('archivos') || '[]');
+            archivos.push(archivo);
+            localStorage.setItem('archivos', JSON.stringify(archivos));
+
+            alert('Archivo guardado exitosamente');
+            document.getElementById('archivosForm').reset();
+            document.getElementById('elementosContainer').innerHTML = '';
+            elementoCount = 0;
+            cargarHistorialArchivos();
+            cargarTablaProyectos();
+        }
+
+        function cargarHistorialArchivos() {
+            const archivos = JSON.parse(localStorage.getItem('archivos') || '[]');
+            const container = document.getElementById('historialArchivos');
+            
+            if (archivos.length === 0) {
+                container.innerHTML = '<p class="text-muted">No hay archivos registrados</p>';
+                return;
+            }
+
+            container.innerHTML = archivos.reverse().map(a => `
+                <div class="history-item">
+                    <strong>${a.nombreProyecto}</strong><br>
+                    <small>📐 Medidas: ${a.largo}m x ${a.ancho}m | Área: ${a.areaTotal}m²</small><br>
+                    ${a.elementos.length > 0 ? `<small>🔧 Elementos: ${a.elementos.map(e => `${e.nombre} (${e.medida} ${e.unidad})`).join(', ')}</small><br>` : ''}
+                    ${a.puntoReferencia ? `<small>📍 Punto de Referencia: ${a.puntoReferencia}</small>` : ''}
+                </div>
+            `).join('');
+        }
+
+        // Funciones Fotografías
+        function subirFoto() {
+            const input = document.getElementById('fotoInput');
+            const nombreProyecto = document.getElementById('nombreProyectoFotos').value || 'Sin nombre';
+            const tipoFoto = document.getElementById('tipoFoto').value;
+
+            if (!input.files || input.files.length === 0) {
+                alert('Por favor seleccione una foto');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const foto = {
+                    id: Date.now(),
+                    nombreProyecto: nombreProyecto,
+                    tipo: tipoFoto,
+                    imagen: e.target.result,
+                    fecha: new Date().toLocaleString(),
+                    timestamp: new Date().toISOString()
+                };
+
+                let fotos = JSON.parse(localStorage.getItem('fotos') || '[]');
+                fotos.push(foto);
+                localStorage.setItem('fotos', JSON.stringify(fotos));
+
+                alert('Foto subida exitosamente');
+                input.value = '';
+                cargarFotos();
+                actualizarFiltroProyectos();
+                actualizarSelectoresProyectos();
+            };
+            reader.readAsDataURL(input.files[0]);
+        }
+
+        function cargarFotos() {
+            const fotos = JSON.parse(localStorage.getItem('fotos') || '[]');
+            const galeria = document.getElementById('galeriaFotos');
+            const filtro = document.getElementById('filtroProyecto').value;
+
+            let fotosFiltradas = fotos;
+            if (filtro) {
+                fotosFiltradas = fotos.filter(f => f.nombreProyecto === filtro);
+            }
+
+            if (fotosFiltradas.length === 0) {
+                galeria.innerHTML = '<p class="text-muted">No hay fotos disponibles</p>';
+                return;
+            }
+
+            galeria.innerHTML = fotosFiltradas.reverse().map(f => {
+                const tipoLabels = {
+                    panoramica: '🌄 Panorámica',
+                    especifica: '📷 Específica',
+                    elemento: '🔧 Elemento',
+                    norte: '🧭 Norte'
+                };
+                return `
+                    <div class="photo-item">
+                        <img src="${f.imagen}" alt="${f.tipo}">
+                        <div class="photo-label">
+                            ${tipoLabels[f.tipo] || f.tipo}<br>
+                            <small>${f.nombreProyecto}</small><br>
+                            <small>${f.fecha}</small>
+                            <button class="btn btn-sm btn-danger mt-1 w-100" onclick="eliminarFoto(${f.id})">
+                                <i class="fas fa-trash"></i> Eliminar
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function seleccionarProyectoFotos() {
+            const nombreProyecto = document.getElementById('selectProyectoFotos').value;
+            if (nombreProyecto) {
+                document.getElementById('nombreProyectoFotos').value = nombreProyecto;
+                document.getElementById('filtroProyecto').value = nombreProyecto;
+                filtrarFotos();
+            }
+        }
+
+        function filtrarFotos() {
+            cargarFotos();
+        }
+
+        function actualizarFiltroProyectos() {
+            const proyectos = JSON.parse(localStorage.getItem('proyectos') || '[]');
+            const nombresProyectos = [...new Set(proyectos.map(p => p.nombre))];
+            const fotos = JSON.parse(localStorage.getItem('fotos') || '[]');
+            const proyectosConFotos = [...new Set(fotos.map(f => f.nombreProyecto))];
+            const todosProyectos = [...new Set([...nombresProyectos, ...proyectosConFotos])];
+            
+            const select = document.getElementById('filtroProyecto');
+            if (select) {
+                select.innerHTML = '<option value="">Todos los proyectos</option>' + 
+                    todosProyectos.map(p => `<option value="${p}">${p}</option>`).join('');
+            }
+        }
+
+        function eliminarFoto(id) {
+            if (confirm('¿Está seguro de eliminar esta foto?')) {
+                let fotos = JSON.parse(localStorage.getItem('fotos') || '[]');
+                fotos = fotos.filter(f => f.id !== id);
+                localStorage.setItem('fotos', JSON.stringify(fotos));
+                cargarFotos();
+                actualizarFiltroProyectos();
+            }
+        }
+
+        // Funciones Financiero
+        function cargarProyectoFinanciero() {
+            const nombreProyecto = document.getElementById('selectProyectoFinanciero').value;
+            if (!nombreProyecto) {
+                return;
+            }
+
+            document.getElementById('proyectoFinanciero').value = nombreProyecto;
+            
+            // Cargar datos del proyecto
+            const proyectos = JSON.parse(localStorage.getItem('proyectos') || '[]');
+            const proyecto = proyectos.find(p => p.nombre === nombreProyecto);
+            
+            if (proyecto) {
+                document.getElementById('ubicacionFinanciero').value = `${proyecto.municipio}, ${proyecto.departamento}`;
+            }
+            
+            // Cargar información financiera si existe
+            const financieros = JSON.parse(localStorage.getItem('financieros') || '[]');
+            const financieroProyecto = financieros.filter(f => f.proyecto === nombreProyecto);
+            
+            if (financieroProyecto.length > 0) {
+                const ultimoFinanciero = financieroProyecto[financieroProyecto.length - 1];
+                document.getElementById('cliente').value = ultimoFinanciero.cliente || '';
+                document.getElementById('presupuesto').value = ultimoFinanciero.presupuesto || '';
+                document.getElementById('financiamiento').value = ultimoFinanciero.financiamiento || '';
+                document.getElementById('ofrecerFinanciamiento').checked = ultimoFinanciero.ofrecerFinanciamiento || false;
+                document.getElementById('detalles').value = ultimoFinanciero.detalles || '';
+                document.getElementById('detallesFinanciamiento').style.display = 
+                    ultimoFinanciero.ofrecerFinanciamiento ? 'block' : 'none';
+            }
+        }
+
+        function guardarFinanciero() {
+            const financiero = {
+                cliente: document.getElementById('cliente').value,
+                proyecto: document.getElementById('proyectoFinanciero').value,
+                ubicacion: document.getElementById('ubicacionFinanciero').value,
+                presupuesto: parseFloat(document.getElementById('presupuesto').value),
+                financiamiento: document.getElementById('financiamiento').value,
+                ofrecerFinanciamiento: document.getElementById('ofrecerFinanciamiento').checked,
+                detalles: document.getElementById('detalles').value,
+                timestamp: new Date().toISOString()
+            };
+
+            let financieros = JSON.parse(localStorage.getItem('financieros') || '[]');
+            financieros.push(financiero);
+            localStorage.setItem('financieros', JSON.stringify(financieros));
+
+            alert('Información financiera guardada exitosamente');
+            document.getElementById('financieroForm').reset();
+            document.getElementById('detallesFinanciamiento').style.display = 'none';
+            cargarHistorialFinanciero();
+            cargarTablaProyectos();
+        }
+
+        function cargarHistorialFinanciero() {
+            const financieros = JSON.parse(localStorage.getItem('financieros') || '[]');
+            const container = document.getElementById('historialFinanciero');
+            
+            if (financieros.length === 0) {
+                container.innerHTML = '<p class="text-muted">No hay información financiera registrada</p>';
+                return;
+            }
+
+            container.innerHTML = financieros.reverse().map(f => `
+                <div class="history-item">
+                    <strong>${f.proyecto}</strong><br>
+                    <small>👤 Cliente: ${f.cliente} | 📍 ${f.ubicacion}</small><br>
+                    <small>💰 Presupuesto: Q.${f.presupuesto.toFixed(2)} | 💳 Financiamiento: ${f.financiamiento}</small><br>
+                    ${f.ofrecerFinanciamiento ? `<small class="text-success">✅ Financiamiento ofrecido por C.I.S S.A</small><br>` : ''}
+                    ${f.detalles ? `<small>📝 Detalles: ${f.detalles}</small>` : ''}
+                </div>
+            `).join('');
+        }
+    </script>
+</body>
+</html>
